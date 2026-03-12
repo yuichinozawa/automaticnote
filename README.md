@@ -18,7 +18,7 @@
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate
+.venv\Scripts\activate.bat
 pip install -r requirements.txt
 playwright install chromium
 ```

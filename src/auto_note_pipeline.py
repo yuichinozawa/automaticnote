@@ -10,6 +10,10 @@ from enum import Enum
 from pathlib import Path
 from typing import Iterable
 
+from dotenv import load_dotenv
+
+load_dotenv()
+
 DEFAULT_FEEDS = [
     "https://www.itmedia.co.jp/news/rss/2.0/news_bursts.xml",
     "https://gigazine.net/news/rss_2.0/",
@@ -109,7 +113,7 @@ class ArticleGenerator:
     def __init__(self, model: str = "gpt-4.1-mini") -> None:
         from openai import OpenAI
 
-        self.client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
+        self.client = OpenAI()
         self.model = model
 
     def generate(self, item: NewsItem) -> tuple[str, str]:
